@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Ev Goz</h1>
+    <button id="download" type="button">Download spreadsheet</button>
+    <label class="opt">
+      <input type="checkbox" id="includeAi" checked />
+      Include AI buy analysis (adds a sheet; slower)
+    </label>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="hint">Open a Zillow search results page, then click the button.</p>
+    <a href="#" id="settings" class="settings-link">Settings</a>
+
+    <script src="../lib/assumptions.js"></script>
+    <script src="../lib/calc.js"></script>
+    <script src="../lib/vendor/xlsx-js-style.min.js"></script>
+    <script src="../lib/export.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

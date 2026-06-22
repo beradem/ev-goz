@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ev Goz — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>Ev Goz — Settings</h1>
+    <p class="intro">
+      These assumptions drive every calculation. They're saved to your browser
+      profile (synced) and dumped into each spreadsheet's “Assumptions” sheet so
+      results stay reproducible.
+    </p>
+
+    <form id="settings">
+      <div id="groups"><!-- assumption groups injected by options.js --></div>
+
+      <fieldset>
+        <legend>RentCast API key</legend>
+        <p class="note">
+          Used for the area cap-rate benchmark. Stored only on this device
+          (chrome.storage.local — not synced to the cloud, never in the code or
+          the exported spreadsheet). Get a free key at developers.rentcast.io.
+        </p>
+        <label class="field wide">
+          <span>API key</span>
+          <input type="password" id="rentcastApiKey" autocomplete="off"
+                 placeholder="paste your key here" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>AI buy analysis</legend>
+        <p class="note">
+          Ranks the best buys and adds the “AI Analysis” sheet to the
+          spreadsheet. Keys are stored only on this device (chrome.storage.local
+          — never in code, git, or the spreadsheet).
+        </p>
+        <label class="field">
+          <span>Provider</span>
+          <select id="aiProvider">
+            <option value="groq">Groq — free, Llama (recommended)</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </label>
+        <label class="field wide">
+          <span>Groq API key — free at console.groq.com</span>
+          <input type="password" id="groqApiKey" autocomplete="off"
+                 placeholder="paste your Groq key here" />
+        </label>
+        <label class="field wide">
+          <span>Gemini API key — free at aistudio.google.com</span>
+          <input type="password" id="geminiApiKey" autocomplete="off"
+                 placeholder="paste your Gemini key here" />
+        </label>
+        <label class="field">
+          <span>Gemini web search (needs a billing-enabled key; more quota)</span>
+          <input type="checkbox" id="enableWebSearch" />
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="save">Save</button>
+        <button type="button" id="reset" class="secondary">Restore defaults</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <script src="../lib/assumptions.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
